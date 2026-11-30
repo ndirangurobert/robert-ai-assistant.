@@ -62,7 +62,7 @@ const $=s=>document.querySelector(s);
 const messagesEl=$('#messages'),welcome=$('#welcome'),promptEl=$('#prompt');
 let chats=JSON.parse(localStorage.getItem('robert-ai-chats')||'[]'),current=[];
 function save(){localStorage.setItem('robert-ai-chats',JSON.stringify(chats.slice(0,30)));renderHistory()}
-function renderHistory(){const el=$('#history');el.innerHTML='';chats.forEach((c,i)=>{const b=document.createElement('button');b.className='history-item';b.textContent=c.title||'New conversation';b.onclick=()=>{current=JSON.parse(JSON.stringify(c.messages));renderMessages()};el.append(b)})}
+function renderHistory(){const el=$('#history');el.innerHTML='';chats.forEach((c,i)=>{const b=document.createElement('button');b.className='history-item';b.textContent=c.title||'New conversation';b.onclick=()=>{activeId=c.id;current=JSON.parse(JSON.stringify(c.messages));renderMessages()};el.append(b)})}
 function esc(s){return s.replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
 function format(s){let x=esc(s);x=x.replace(/```([\s\S]*?)```/g,'<pre><code>$1</code></pre>').replace(/`([^`]+)`/g,'<code>$1</code>').replace(/\*\*(.*?)\*\*/g,'<strong>$1</strong>');return x}
 function renderMessages(){messagesEl.innerHTML='';if(!current.length){messagesEl.append(welcome);welcome.style.display='block';return}current.forEach(m=>addBubble(m.role,m.content));messagesEl.scrollTop=messagesEl.scrollHeight}
